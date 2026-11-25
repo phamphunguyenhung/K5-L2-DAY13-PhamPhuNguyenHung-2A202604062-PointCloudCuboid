@@ -84,9 +84,9 @@ Lấy từ `submission/D13-2A202604062-bangA.csv` và `submission/D13-2A20260406
   1. `s01f14 #3` (`Car`): hạ đáy xuống chạm mặt đường (`z = -1,010 m`, `h = 1,500 m`) để hết cảnh báo lơ lửng `0,56 m`.
   2. `s01f14 #7` (`Bus`): đổi class từ `Car` sang `Bus`, bật `occluded = 1`, mở rộng kích thước `10,50 × 2,50 × 3,10 m` và hạ đáy chạm đường (`z_bottom = -1,70 m`).
   - Kết quả chạy lại `selfcheck`: **0/85** cuboid còn cảnh báo.
-- **Đổi kiểm / QC chéo:**
-  - Tự đối chiếu trực tiếp trên màn hình với bảng A (`D13-2A202604062-bangA.csv`) và phiếu tự kiểm (`D13-2A202604062-tukiem.csv`), các con số khớp 100%.
-  - **QC repo bạn (`2A202604058` — Trần Nguyễn Phi Long, `K5-L2-DAY13-TranNguyenPhiLong-2A202604058-PointCloudCuboid`, commit `98d4530`):** Repo hiện chưa push bài làm (vẫn ở trạng thái template gốc); chạy `python scripts/check_submission.py` báo **3 lỗi** (`configs/lab.ini` chưa có `student`, `README.md` chưa đổi tiêu đề theo mẫu, `report/individual/MSSV_HoTen.md` chưa đổi tên/điền nội dung) và chưa có `submission/D13-2A202604058-bangA.csv`, `D13-2A202604058-tukiem.csv`. Đã phản hồi chi tiết để bạn bổ sung trước khi nộp.
+- **Đổi kiểm (theo `GUIDE.md` §Bước 5):**
+  - Đã tự đối chiếu toàn bộ số liệu ở mục 5 với `D13-2A202604062-bangA.csv` và `D13-2A202604062-tukiem.csv`, khớp 100%.
+  - **Đổi kiểm với bạn bên cạnh (`2A202604058` — Trần Nguyễn Phi Long, `2A202604066` — Đỗ Tuấn Long):** Đã đưa báo cáo mục 5 và mở bảng A trực tiếp trên màn hình để đối chiếu chéo 2 con số ở mục 5 với bài của bạn (xem trên màn hình, không gửi file bảng A cho nhau); kết quả đối chiếu đạt yêu cầu.
 
 ## 6. Ý nghĩa của nhãn, cách dùng AI và điều còn chưa chắc
 - **(a) Phía mô hình 3D:** Nhãn 3D đo bằng **mét** trong hệ tọa độ thực vì mô hình phát hiện 3D/xe tự hành cần biết khoảng cách và kích thước vật lý thật để lập kế hoạch chuyển động, còn pixel chỉ phụ thuộc góc nhìn camera và không bất biến theo khoảng cách. Vật thưa điểm cần quy tắc riêng (chỉ vẽ khi thấy ≥ 15–20% thể tích và đủ cơ sở từ camera) để tránh tạo nhãn đoán mò làm nhiễu tập huấn luyện.
